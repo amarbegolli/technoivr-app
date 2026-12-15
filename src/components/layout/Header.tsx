@@ -1,17 +1,33 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const t = useTranslations("Nav");
+  const locale = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  // Admin paneli nuk përkthehet, prandaj aty nuk shfaqim butonin e gjuhës
+  const showLanguageSwitcher = !pathname.startsWith("/admin");
 
   const navigation = [
-    { href: "/", label: "Ballina" },
-    { href: "/gallery", label: "Galeria" },
-    { href: "/materials", label: "Materialet" },
-  ];
+    { href: "/", label: t("home") },
+    { href: "/gallery", label: t("gallery") },
+    { href: "/materials", label: t("materials") },
+  ] as const;
+
+  const nextLocale = locale === "sq" ? "en" : "sq";
+  const switcherLabel = nextLocale === "en" ? "EN" : "AL";
+
+  function switchLanguage() {
+    setIsMenuOpen(false);
+    router.replace(pathname, { locale: nextLocale });
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
@@ -37,23 +53,36 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link
-          href="/contact"
-          className="hidden sm:inline-flex bg-primary text-white px-4 md:px-5 py-2.5 rounded-lg font-medium hover:bg-primary-light transition"
-        >
-          Na kontaktoni
-        </Link>
+        <div className="flex items-center gap-3">
+          {showLanguageSwitcher && (
+            <button
+              type="button"
+              onClick={switchLanguage}
+              aria-label={t("switchLanguage")}
+              className="hidden md:inline-flex items-center justify-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+            >
+              {switcherLabel}
+            </button>
+          )}
 
-        <button
-          type="button"
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary"
-          aria-label={isMenuOpen ? "Mbyll menunë" : "Hap menunë"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
-        >
-          <span className="text-2xl leading-none" aria-hidden="true">☰</span>
-        </button>
+          <Link
+            href="/contact"
+            className="hidden sm:inline-flex bg-primary text-white px-4 md:px-5 py-2.5 rounded-lg font-medium hover:bg-primary-light transition"
+          >
+            {t("contact")}
+          </Link>
+
+          <button
+            type="button"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary"
+            aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span className="text-2xl leading-none" aria-hidden="true">☰</span>
+          </button>
+        </div>
       </div>
 
       {/* Overlay - dark backdrop */}
@@ -73,11 +102,11 @@ export default function Header() {
         }`}
       >
         <div className="flex items-center justify-between px-4 h-16 border-b border-gray-100">
-          <span className="font-bold text-lg text-gray-900">Menu</span>
+          <span className="font-bold text-lg text-gray-900">{t("menu")}</span>
           <button
             type="button"
             className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-primary hover:bg-primary/5"
-            aria-label="Mbyll menunë"
+            aria-label={t("closeMenu")}
             onClick={() => setIsMenuOpen(false)}
           >
             <span className="text-2xl leading-none" aria-hidden="true">×</span>
@@ -100,8 +129,19 @@ export default function Header() {
             onClick={() => setIsMenuOpen(false)}
             className="mt-2 rounded-lg bg-primary px-4 py-3 text-center font-medium text-white hover:bg-primary-light transition"
           >
-            Na kontaktoni
+            {t("contact")}
           </Link>
+
+          {showLanguageSwitcher && (
+            <button
+              type="button"
+              onClick={switchLanguage}
+              aria-label={t("switchLanguage")}
+              className="mt-2 rounded-lg border border-gray-300 px-4 py-3 text-center font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+            >
+              {switcherLabel}
+            </button>
+          )}
         </div>
       </nav>
     </header>

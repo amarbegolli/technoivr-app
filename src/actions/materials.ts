@@ -14,6 +14,7 @@ export async function addMaterial(formData: FormData) {
   const name = formData.get("name") as string;
   const brand = formData.get("brand") as string;
   const description = formData.get("description") as string;
+  const descriptionEn = formData.get("descriptionEn") as string;
   const file = formData.get("image") as File | null;
 
   if (!name) {
@@ -44,12 +45,13 @@ export async function addMaterial(formData: FormData) {
       name,
       brand: brand || null,
       description: description || null,
+      descriptionEn: descriptionEn || null,
       imageUrl,
     },
   });
 
-  revalidatePath("/admin/materials");
-  revalidatePath("/materials");
+    revalidatePath("/admin/materials");
+  revalidatePath("/[locale]/materials", "page");
 }
 
 export async function deleteMaterial(materialId: string) {
@@ -62,6 +64,6 @@ export async function deleteMaterial(materialId: string) {
     where: { id: materialId },
   });
 
-  revalidatePath("/admin/materials");
-  revalidatePath("/materials");
+    revalidatePath("/admin/materials");
+  revalidatePath("/[locale]/materials", "page");
 }

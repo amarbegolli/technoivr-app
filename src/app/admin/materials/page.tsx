@@ -58,6 +58,17 @@ export default async function AdminMaterialsPage() {
             className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
           />
         </div>
+        <div>
+          <label htmlFor="descriptionEn" className="block text-sm font-medium text-gray-700 mb-1">
+            Description (English)
+          </label>
+          <textarea
+            id="descriptionEn"
+            name="descriptionEn"
+            rows={3}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
+          />
+        </div>
 
         <div>
           <label htmlFor="image" className="block text-sm font-medium text-gray-700 mb-1">
@@ -104,6 +115,9 @@ export default async function AdminMaterialsPage() {
               </h2>
               {material.description && (
                 <p className="text-sm text-gray-600">{material.description}</p>
+              )}
+              {material.descriptionEn && (
+                <p className="text-sm text-gray-400">EN: {material.descriptionEn}</p>
               )}
             </div>
             <form action={deleteMaterial.bind(null, material.id)}>

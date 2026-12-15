@@ -1,0 +1,136 @@
+{
+  "Nav": {
+    "home": "Ballina",
+    "gallery": "Galeria",
+    "materials": "Materialet",
+    "contact": "Na kontaktoni",
+    "menu": "Menu",
+    "openMenu": "Hap menunë",
+    "closeMenu": "Mbyll menunë",
+    "switchLanguage": "Kalo në anglisht"
+  },
+  "Hero": {
+    "imageAlt": "Hidroizolim me membranë PVC",
+    "title": "Hidroizolim & Termoizolim Profesional",
+    "tagline": "Techno IVR - Ku inovacioni takohet me zgjidhjen",
+    "bullet1": "Punime profesionale për çati të rrafshta dhe terasa",
+    "bullet2": "Sisteme moderne për hidroizolim dhe termoizolim",
+    "bullet3": "Zgjidhje të plota për pishina dhe sipërfaqe të ekspozuara ndaj ujit",
+    "ctaProjects": "Shihni projektet tona →",
+    "ctaContact": "Na kontaktoni"
+  },
+  "WhatWeOffer": {
+    "title": "Çka Ofrojmë",
+    "text": "TechnoIVR ofron zgjidhje profesionale për hidroizolim me membranë PVC, hidroizolim me membranë mozaik dhe të thjeshtë të pishinave, si dhe termoizolim. Me përvojë të gjatë në terren dhe materiale cilësore, garantojmë punë të qëndrueshme dhe të sigurt për çdo objekt — banesa private, ndërtesa komerciale dhe projekte industriale."
+  },
+  "Projects": {
+    "title": "Projektet Tona",
+    "close": "Mbyll",
+    "enlargedAlt": "Foto e zmadhuar",
+    "items": {
+      "hidroizolim": {
+        "title": "Hidroizolim me membranë PVC",
+        "description": "Zgjidhje profesionale hidroizoluese për çati, tarraca dhe struktura, me membranë PVC cilësore."
+      },
+      "termoizolimi": {
+        "title": "Termoizolim me PIR Bauder",
+        "description": "Izolim termik efikas që redukton humbjen e nxehtësisë dhe uljen e kostove të energjisë."
+      },
+      "pishina": {
+        "title": "Pishina",
+        "description": "Finalizim profesional i pishinës, me pamje estetike dhe cilësi afatgjatë."
+      }
+    }
+  },
+  "Footer": {
+    "tagline": "Techno IVR - Ku inovacioni takohet me zgjidhjen",
+    "bullet1": "Punime profesionale për çati të rrafshta dhe terasa",
+    "bullet2": "Sisteme moderne për hidroizolim dhe termoizolim",
+    "bullet3": "Zgjidhje të plota për pishina dhe sipërfaqe të ekspozuara ndaj ujit",
+    "quickLinks": "Lidhje të shpejta",
+    "gallery": "Galeria",
+    "materials": "Materialet",
+    "contactLink": "Kontakti",
+    "contactHeading": "Kontakti",
+    "location": "Prishtina, Kosovë",
+    "rights": "Të gjitha të drejtat e rezervuara.",
+    "privacy": "Politika e Privatësisë",
+    "login": "Login"
+  },
+    "Bauder": {
+    "imageAlt": "Projekt hidroizolim me membranë Bauder në Batllavë",
+    "badgeNumber": "30",
+    "badgeTitle": "Vite jetëgjatësi",
+    "badgeSubtitle": "Membrana Bauder profesionale",
+    "title": "Hidroizolim me membrana <brand>Bauder</brand>",
+    "text": "Zgjidhje moderne për çati të sheshta, tarasa dhe pishina — me materiale Bauder dhe jetëgjatësi deri në <strong>30 vite</strong>.",
+    "feature1": "Membrana Bauder origjinale dhe certifikuara",
+    "feature2": "Hidroizolim profesional për çati, tarasa dhe pishina",
+    "feature3": "Jetëgjatësi deri në 30 vite me garanci",
+    "cta": "Shihni projektet →"
+  },
+    "Pagination": {
+    "previous": "Para",
+    "next": "Tjetra",
+    "page": "Faqja {current} nga {total}"
+  },
+  "Contact": {
+    "title": "Na kontaktoni",
+    "intro": "Na kontaktoni direkt, ose na dërgoni një mesazh dhe ne do t'ju kontaktojmë.",
+    "success": "Faleminderit! Mesazhi juaj u dërgua me sukses. Do t'ju kontaktojmë së shpejti.",
+    "phone": "Telefon",
+    "nameLabel": "Emri *",
+    "phoneLabel": "Telefoni",
+    "emailLabel": "Email",
+    "messageLabel": "Mesazhi *",
+    "submit": "Dërgo mesazhin"
+  },
+  "Gallery": {
+    "title": "Projektet e realizuara",
+    "subtitle": "Një vështrim mbi projektet tona të përfunduara me sukses.",
+    "unavailableTitle": "Galeria është përkohësisht e padisponueshme.",
+    "unavailableText": "Ju lutemi provoni përsëri pas pak.",
+    "empty": "Nuk ka ende foto.",
+    "viewPhoto": "Shiko: {caption}",
+    "projectPhoto": "foton e projektit",
+    "photoAlt": "Foto projekti",
+    "preview": "Parapamje e fotos",
+    "closePreview": "Mbyll parapamjen",
+    "categories": {
+      "HIDROIZOLIM": "HIDROIZOLIM",
+      "STIRODUR": "STIRODUR",
+      "PLLAKA_DISTANCERA": "PLLAKA DISTANCERA",
+      "ZHAVOR": "ZHAVOR",
+      "TERMOIZOLIM": "TERMOIZOLIM"
+    }
+  },
+  "GalleryError": {
+    "title": "Galeria nuk mund të ngarkohet tani.",
+    "text": "Ju lutemi provoni përsëri. Nëse problemi vazhdon, kontaktoni me ne.",
+    "retry": "Provo përsëri"
+  },
+  "Materials": {
+    "title": "Partnerët dhe materialet e përzgjedhura",
+    "subtitle": "Ne punojmë ekskluzivisht me materiale të besueshme dhe me cilësi të lartë për të siguruar rezultate afatgjata."
+  },
+    "Privacy": {
+    "metaTitle": "Politika e Privatësisë | TechnoIVR",
+    "metaDescription": "Si i mbledhim, i ruajmë dhe i përdorim të dhënat tuaja personale në TechnoIVR.",
+    "title": "Politika e Privatësisë",
+    "updated": "Përditësuar së fundi: dhjetor 2026",
+    "s1Title": "1. Çfarë të dhënash mbledhim",
+    "s1Text": "Kur na shkruani përmes formularit të kontaktit, mbledhim emrin tuaj, numrin e telefonit, adresën e email-it dhe përmbajtjen e mesazhit që na dërgoni. Të dhëna të tjera personale nuk kërkojmë.",
+    "s2Title": "2. Pse i përdorim",
+    "s2Text": "Këto të dhëna i përdorim vetëm për t'iu përgjigjur kërkesës suaj, për t'ju kontaktuar rreth shërbimeve tona dhe për të përgatitur ofertat që kërkoni.",
+    "s3Title": "3. Si i ruajmë",
+    "s3Text": "Mesazhet ruhen në një bazë të dhënash të sigurt, e qasshme vetëm nga administratorët e faqes. Të dhënat i mbajmë sa është e nevojshme për qëllimin për të cilin i keni dhënë.",
+    "s4Title": "4. Ndarja me palë të treta",
+    "s4Text": "Nuk i shesim dhe nuk ua japim të dhënat tuaja palëve të treta për qëllime marketingu. Faqja përdor shërbime teknike (hosting dhe bazë të dhënash) që i përpunojnë të dhënat vetëm për të e mundësuar funksionimin e faqes.",
+    "s5Title": "5. Cookies dhe analitika",
+    "s5Text": "Përdorim Google Analytics për të kuptuar si përdoret faqja (p.sh. sa vizitorë kemi dhe cilat faqe shihen). Ky shërbim vendos cookies dhe mbledh të dhëna statistikore. Mund t'i çaktivizoni cookies nga cilësimet e shfletuesit tuaj.",
+    "s6Title": "6. Të drejtat tuaja",
+    "s6Text": "Mund të kërkoni në çdo kohë të shihni, korrigjoni ose fshini të dhënat tuaja që i kemi ruajtur. Mjafton të na kontaktoni.",
+    "s7Title": "7. Kontakti",
+    "s7Text": "Për çdo pyetje rreth kësaj politike, na shkruani në:"
+  }
+}

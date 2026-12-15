@@ -25,6 +25,7 @@ model Photo {
   url         String
   category    PhotoCategory
   caption     String?
+  captionEn   String?
   order       Int           @default(0)
   createdAt   DateTime      @default(now())
 }
@@ -40,11 +41,12 @@ model Message {
 }
 
 model Material {
-  id          String   @id @default(cuid())
-  name        String
-  brand       String?
-  description String?
-  imageUrl    String?
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
+  id            String   @id @default(cuid())
+  name          String
+  brand         String?
+  description   String?
+  descriptionEn String?
+  imageUrl      String?
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
 }

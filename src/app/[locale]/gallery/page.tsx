@@ -1,19 +1,27 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import GalleryGrid from "@/components/sections/GalleryGrid";
 import { getPageNumber } from "@/lib/pagination";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 export const revalidate = 300;
 
 const PAGE_SIZE = 9;
 
 export default async function GalleryPage({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ page?: string }>;
 }) {
-  const params = await searchParams;
-  const currentPage = getPageNumber(params.page);
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Gallery");
+  const tp = await getTranslations("Pagination");
+
+  const query = await searchParams;
+  const currentPage = getPageNumber(query.page);
 
   let photos: Awaited<ReturnType<typeof prisma.photo.findMany>> = [];
   let totalCount = 0;
@@ -40,10 +48,9 @@ export default async function GalleryPage({
     <section className="max-w-6xl mx-auto px-4 py-12 sm:py-16 md:py-20">
       <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Projektet e realizuara
+          {t("title")}
         </h1>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-        Një vështrim mbi projektet tona të përfunduara me sukses.</p>
+        <p className="text-gray-600 max-w-2xl mx-auto">{t("subtitle")}</p>
       </div>
 
       {isGalleryUnavailable ? (
@@ -51,17 +58,23 @@ export default async function GalleryPage({
           role="alert"
           className="mx-auto max-w-2xl rounded-xl border border-amber-200 bg-amber-50 px-6 py-5 text-center text-amber-950"
         >
-          <p className="font-semibold">Galeria është përkohësisht e padisponueshme.</p>
-          <p className="mt-2 text-sm">
-            Ju lutemi provoni përsëri pas pak.
-          </p>
+          <p className="font-semibold">{t("unavailableTitle")}</p>
+          <p className="mt-2 text-sm">{t("unavailableText")}</p>
         </div>
       ) : (
         <>
-          <GalleryGrid photos={photos} />
+                  <GalleryGrid
+            photos={photos.map((photo) => ({
+              ...photo,
+              caption:
+                locale === "en" && photo.captionEn
+                  ? photo.captionEn
+                  : photo.caption,
+            }))}
+          />
 
           {photos.length === 0 && (
-            <p className="text-center text-gray-500">Nuk ka ende foto.</p>
+            <p className="text-center text-gray-500">{t("empty")}</p>
           )}
         </>
       )}
@@ -73,12 +86,12 @@ export default async function GalleryPage({
               href={`/gallery?page=${currentPage - 1}`}
               className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50"
             >
-              Previous
+              {tp("previous")}
             </Link>
           )}
 
           <span className="text-sm text-gray-600 px-4">
-            Page {currentPage} of {totalPages}
+            {tp("page", { current: currentPage, total: totalPages })}
           </span>
 
           {currentPage < totalPages && (
@@ -86,7 +99,7 @@ export default async function GalleryPage({
               href={`/gallery?page=${currentPage + 1}`}
               className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50"
             >
-              Next
+              {tp("next")}
             </Link>
           )}
         </div>

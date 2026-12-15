@@ -1,26 +1,31 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FaWhatsapp, FaPhone, FaFacebook } from "react-icons/fa";
 import { sendMessage } from "@/actions/sendMessage";
 import EmailContactLink from "@/components/EmailContactLink";
-import { FaWhatsapp, FaPhone, FaFacebook } from "react-icons/fa";
 import TrackedLink from "@/components/sections/TrackedLink";
 import SuccessTracker from "@/components/sections/SuccessTracker";
 
 export default async function ContactPage({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ success?: string }>;
 }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Contact");
+
   const { success } = await searchParams;
-  const messageSent = success === "true"; 
+  const messageSent = success === "true";
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-12 sm:py-16 md:py-20">
       <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Na kontaktoni
+          {t("title")}
         </h1>
-        <p className="text-gray-600 max-w-xl mx-auto">
-          Na kontaktoni direkt, ose na dërgoni një mesazh dhe ne do t&apos;ju kontaktojmë.
-        </p>
+        <p className="text-gray-600 max-w-xl mx-auto">{t("intro")}</p>
       </div>
 
       {messageSent && (
@@ -28,8 +33,8 @@ export default async function ContactPage({
           role="status"
           className="mb-8 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-center text-sm font-medium text-green-800"
         >
-          Faleminderit! Mesazhi juaj u dërgua me sukses. Do t&apos;ju kontaktojmë së shpejti.
-          <SuccessTracker/>
+          {t("success")}
+          <SuccessTracker />
         </div>
       )}
 
@@ -38,7 +43,7 @@ export default async function ContactPage({
           <span className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
             <FaPhone size={18} />
           </span>
-          <span className="text-sm font-medium text-gray-700">Phone</span>
+          <span className="text-sm font-medium text-gray-700">{t("phone")}</span>
         </TrackedLink>
         <TrackedLink href="https://wa.me/38344474170" eventName="contact_click_whatsapp" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 border border-gray-200 rounded-xl p-3 sm:p-5 hover:shadow-lg hover:border-[#25D366]/30 hover:bg-[#25D366]/5 transition-all">
           <span className="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
@@ -56,10 +61,11 @@ export default async function ContactPage({
       </div>
 
       <form action={sendMessage} className="space-y-5 max-w-xl mx-auto">
+        <input type="hidden" name="locale" value={locale} />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-            Name *
+            {t("nameLabel")}
           </label>
           <input
             type="text"
@@ -72,7 +78,7 @@ export default async function ContactPage({
 
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-            Phone
+            {t("phoneLabel")}
           </label>
           <input
             type="tel"
@@ -84,7 +90,7 @@ export default async function ContactPage({
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-            Email
+            {t("emailLabel")}
           </label>
           <input
             type="email"
@@ -96,7 +102,7 @@ export default async function ContactPage({
 
         <div>
           <label htmlFor="content" className="block text-sm font-medium text-gray-700 mb-1">
-            Message *
+            {t("messageLabel")}
           </label>
           <textarea
             id="content"
@@ -109,8 +115,9 @@ export default async function ContactPage({
 
         <button
           type="submit"
-          className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary-light transition"        >
-          Send Message
+          className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary-light transition"
+        >
+          {t("submit")}
         </button>
       </form>
     </section>
