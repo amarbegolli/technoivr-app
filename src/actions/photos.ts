@@ -52,6 +52,7 @@ export async function uploadPhoto(formData: FormData) {
   const uploadedFile = formData.get("file");
   const category = formData.get("category");
   const caption = formData.get("caption");
+  const captionEn = formData.get("captionEn");
 
   if (!(uploadedFile instanceof File) || uploadedFile.size === 0) {
     throw new Error("Please select a file.");
@@ -69,6 +70,10 @@ export async function uploadPhoto(formData: FormData) {
 
   if (typeof caption === "string" && caption.length > 500) {
     throw new Error("Caption must be 500 characters or fewer.");
+  }
+  
+  if (typeof captionEn === "string" && captionEn.length > 500) {
+    throw new Error("English caption must be 500 characters or fewer.");
   }
 
   const extension = await getImageExtension(uploadedFile);
@@ -96,6 +101,7 @@ export async function uploadPhoto(formData: FormData) {
         url: urlData.publicUrl,
         category: photoCategory,
         caption: typeof caption === "string" ? caption.trim() || null : null,
+        captionEn: typeof captionEn === "string" ? captionEn.trim() || null : null,
       },
     });
   } catch (error) {
@@ -103,8 +109,8 @@ export async function uploadPhoto(formData: FormData) {
     throw error;
   }
 
-  revalidatePath("/admin/photos");
-  revalidatePath("/gallery");
+   revalidatePath("/admin/photos");
+  revalidatePath("/[locale]/gallery", "page");
 }
 
 export async function deletePhoto(photoId: string) {
@@ -138,6 +144,6 @@ export async function deletePhoto(photoId: string) {
     console.error(`Photo record deleted but storage cleanup failed: ${removeError.message}`);
   }
 
-  revalidatePath("/admin/photos");
-  revalidatePath("/gallery");
+   revalidatePath("/admin/photos");
+  revalidatePath("/[locale]/gallery", "page");
 }

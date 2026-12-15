@@ -66,6 +66,17 @@ export default async function AdminPhotosPage() {
             className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
           />
         </div>
+        <div>
+          <label htmlFor="captionEn" className="block text-sm font-medium text-gray-700 mb-1">
+            Caption (English)
+          </label>
+          <input
+            type="text"
+            id="captionEn"
+            name="captionEn"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
+          />
+        </div>
 
         <button
           type="submit"

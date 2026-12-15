@@ -2,39 +2,23 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 const categories = [
-  {
-    key: "hidroizolim",
-    image: "/images/work/Hidroizolimi.webp",
-    title: "Hidroizolim me membranë PVC",
-    description:
-      "Zgjidhje profesionale hidroizoluese për çati, tarraca dhe struktura, me membranë PVC cilësore.",
-  },
-  {
-    key: "termoizolimi",
-    image: "/images/work/Termoizolimi.webp",
-    title: "Termoizolim me PIR Bauder",
-    description:
-      "Izolim termik efikas që redukton humbjen e nxehtësisë dhe uljen e kostove të energjisë.",
-  },
-  {
-    key: "pishina",
-    image: "/images/work/Pishina.webp",
-    title: "Pishina",
-    description:
-      "Finalizim profesional i Pishinës, me pamje estetike dhe cilësi afatgjatë.",
-  },
-];
+  { key: "hidroizolim", image: "/images/work/Hidroizolimi.webp" },
+  { key: "termoizolimi", image: "/images/work/Termoizolimi.webp" },
+  { key: "pishina", image: "/images/work/Pishina.webp" },
+] as const;
 
 export default function ProjectsShowcase() {
+  const t = useTranslations("Projects");
   const [openImage, setOpenImage] = useState<string | null>(null);
 
   return (
     <section className="py-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-3xl sm:text-4xl font-bold text-[#0f2942] mb-12 text-center">
-          Projektet Tona
+          {t("title")}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {categories.map((cat) => (
@@ -46,7 +30,7 @@ export default function ProjectsShowcase() {
               <div className="relative h-56 w-full overflow-hidden">
                 <Image
                   src={cat.image}
-                  alt={cat.title}
+                  alt={t(`items.${cat.key}.title`)}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
@@ -61,8 +45,12 @@ export default function ProjectsShowcase() {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-[#0f2942] mb-2">{cat.title}</h3>
-                <p className="text-gray-600 text-sm">{cat.description}</p>
+                <h3 className="text-xl font-bold text-[#0f2942] mb-2">
+                  {t(`items.${cat.key}.title`)}
+                </h3>
+                <p className="text-gray-600 text-sm">
+                  {t(`items.${cat.key}.description`)}
+                </p>
                 <div className="mt-4 h-0.5 w-8 bg-[#e8730a] transition-all duration-300 group-hover:w-16" />
               </div>
             </button>
@@ -79,14 +67,14 @@ export default function ProjectsShowcase() {
           <button
             onClick={() => setOpenImage(null)}
             className="absolute top-6 right-6 text-white text-4xl leading-none hover:text-[#e8730a] transition-colors"
-            aria-label="Mbyll"
+            aria-label={t("close")}
           >
             ×
           </button>
           <div className="relative h-[80vh] w-full max-w-4xl">
             <Image
               src={openImage}
-              alt="Foto e zmadhuar"
+              alt={t("enlargedAlt")}
               fill
               className="object-contain"
             />

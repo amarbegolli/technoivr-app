@@ -3,7 +3,8 @@
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 
 export async function sendMessage(formData: FormData) {
   const getText = (field: string) => {
@@ -48,5 +49,8 @@ export async function sendMessage(formData: FormData) {
     },
   });
 
-  redirect("/contact?success=true");
+  const rawLocale = getText("locale");
+  const locale = routing.locales.find((l) => l === rawLocale) ?? routing.defaultLocale;
+
+  redirect({ href: "/contact?success=true", locale });
 }
