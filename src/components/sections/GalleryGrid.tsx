@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import Reveal from "@/components/Reveal";
 
 type Photo = {
   id: string;
@@ -24,13 +25,12 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {photos.map((photo) => (
+          {photos.map((photo, index) => (
+          <Reveal key={photo.id} delay={(index % 3) * 100} className="h-full">
           <button
             type="button"
-            key={photo.id}
             onClick={() => setSelected(photo)}
-            className="rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg hover:border-primary/30 transition-all group cursor-pointer text-left"
-            aria-label={t("viewPhoto", {
+            className="h-full w-full rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg hover:border-primary/30 transition-all group cursor-pointer text-left"            aria-label={t("viewPhoto", {
               caption: photo.caption ?? t("projectPhoto"),
             })}
           >
@@ -52,6 +52,7 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
               </div>
             )}
           </button>
+          </Reveal>
         ))}
       </div>
 

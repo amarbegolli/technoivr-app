@@ -4,6 +4,7 @@ import { sendMessage } from "@/actions/sendMessage";
 import EmailContactLink from "@/components/EmailContactLink";
 import TrackedLink from "@/components/sections/TrackedLink";
 import SuccessTracker from "@/components/sections/SuccessTracker";
+import Reveal from "@/components/Reveal";
 
 export default async function ContactPage({
   params,
@@ -21,12 +22,14 @@ export default async function ContactPage({
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-12 sm:py-16 md:py-20">
-      <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          {t("title")}
-        </h1>
-        <p className="text-gray-600 max-w-xl mx-auto">{t("intro")}</p>
-      </div>
+      <Reveal>
+        <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            {t("title")}
+          </h1>
+          <p className="text-gray-600 max-w-xl mx-auto">{t("intro")}</p>
+        </div>
+      </Reveal>
 
       {messageSent && (
         <div
@@ -37,7 +40,7 @@ export default async function ContactPage({
           <SuccessTracker />
         </div>
       )}
-
+      <Reveal>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10 sm:mb-16">
         <TrackedLink href="tel:+38344474170" eventName="contact_click_phone" className="flex flex-col items-center gap-2 border border-gray-200 rounded-xl p-3 sm:p-5 hover:shadow-lg hover:border-primary/30 hover:bg-primary/5 transition-all">
           <span className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
@@ -59,6 +62,8 @@ export default async function ContactPage({
           <span className="text-sm font-medium text-gray-700">Facebook</span>
         </TrackedLink>
       </div>
+      </Reveal>
+    <Reveal delay={150}>
 
       <form action={sendMessage} className="space-y-5 max-w-xl mx-auto">
         <input type="hidden" name="locale" value={locale} />
@@ -120,6 +125,7 @@ export default async function ContactPage({
           {t("submit")}
         </button>
       </form>
+      </Reveal>
     </section>
   );
 }

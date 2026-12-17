@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Reveal from "@/components/Reveal";
 
 const CONTACT_EMAIL = "technoivr9@gmail.com";
 
@@ -31,11 +32,12 @@ export default async function PrivacyPage({
   return (
     <section className="py-16 bg-white">
       <div className="max-w-3xl mx-auto px-4 text-gray-700 leading-relaxed">
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#0f2942] mb-2">
-          {t("title")}
-        </h1>
-        <p className="text-sm text-gray-500 mb-10">{t("updated")}</p>
-
+        <Reveal>
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#0f2942] mb-2">
+            {t("title")}
+          </h1>
+          <p className="text-sm text-gray-500 mb-10">{t("updated")}</p>
+        </Reveal>
         {sections.map((n) => (
           <div key={n}>
             <h2 className="text-xl font-bold text-[#0f2942] mt-8 mb-3">

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { Link } from "@/i18n/navigation";
 import { getPageNumber } from "@/lib/pagination";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 3600;
 
@@ -35,18 +36,20 @@ export default async function MaterialsPage({
 
   return (
     <section className="max-w-6xl mx-auto px-4 py-12 sm:py-16 md:py-20">
-      <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          {t("title")}
-        </h1>
-        <p className="text-gray-600 max-w-2xl mx-auto">{t("subtitle")}</p>
-      </div>
+      <Reveal>
+        <div className="text-center mb-10 sm:mb-14 bg-gradient-to-b from-blue-100 to-white -mx-4 px-4 pt-8 sm:pt-10 pb-6 rounded-b-2xl">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            {t("title")}
+          </h1>
+          <p className="text-gray-600 max-w-2xl mx-auto">{t("subtitle")}</p>
+        </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-        {materials.map((material) => (
+          {materials.map((material, index) => (
+          <Reveal key={material.id} delay={(index % 2) * 120} className="h-full">
           <div
-            key={material.id}
-            className="border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:border-primary/30 transition-all bg-white"
+            className="h-full border border-gray-200 rounded-xl p-6 hover:shadow-lg hover:border-primary/30 transition-all bg-white"
           >
             {material.imageUrl && (
               <img
@@ -75,6 +78,7 @@ export default async function MaterialsPage({
               </p>
             )}
           </div>
+          </Reveal>
         ))}
       </div>
 
