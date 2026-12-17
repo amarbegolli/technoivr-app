@@ -26,16 +26,22 @@ export default function FloatingContact() {
         <span className="sr-only">{t("call")}</span>
       </TrackedLink>
 
-      <TrackedLink
-        href={whatsappUrl}
-        eventName="floating_click_whatsapp"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-110"
-      >
-        <FaWhatsapp size={30} aria-hidden="true" />
-        <span className="sr-only">{t("whatsapp")}</span>
-      </TrackedLink>
+      <div className="relative">
+        <span
+          className="absolute inset-0 rounded-full bg-[#25D366] animate-soft-pulse"
+          aria-hidden="true"
+        />
+        <TrackedLink
+          href={whatsappUrl}
+          eventName="floating_click_whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-110"
+        >
+          <FaWhatsapp size={30} aria-hidden="true" />
+          <span className="sr-only">{t("whatsapp")}</span>
+        </TrackedLink>
+      </div>
     </div>
   );
 }
