@@ -132,5 +132,10 @@
     "s6Text": "You can ask at any time to see, correct or delete the data we have stored about you. Just contact us.",
     "s7Title": "7. Contact",
     "s7Text": "For any questions about this policy, write to us at:"
+  },
+    "Floating": {
+    "call": "Call us",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hello! I would like a quote for waterproofing."
   }
 }
