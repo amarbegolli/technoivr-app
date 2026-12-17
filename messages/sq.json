@@ -132,5 +132,10 @@
     "s6Text": "Mund të kërkoni në çdo kohë të shihni, korrigjoni ose fshini të dhënat tuaja që i kemi ruajtur. Mjafton të na kontaktoni.",
     "s7Title": "7. Kontakti",
     "s7Text": "Për çdo pyetje rreth kësaj politike, na shkruani në:"
+  },
+    "Floating": {
+    "call": "Telefononi",
+    "whatsapp": "Shkruani në WhatsApp",
+    "whatsappMessage": "Përshëndetje! Do të doja një ofertë për hidroizolim."
   }
 }
